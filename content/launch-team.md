@@ -9,7 +9,7 @@ sitemap:
   disable: true
 # Paste the launch team Google Form's embed link here (Send > <> > the src="…" value)
 # once the form is published on Dec 14. Until then, the page says signups open Dec 14.
-launch_team_form_url: ""
+launch_team_form_url: "https://docs.google.com/forms/d/e/1FAIpQLSde2HaG8Jf7ciAI4AAYCuIkf76_QHezsW1LksdGpWAt_LGO0A/viewform?embedded=true"
 ---
 
 ## Read it before anyone else
