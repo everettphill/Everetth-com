@@ -1,11 +1,17 @@
 /* =============================================
    EVERETT HILL — SITE STYLES
-   Matches the "AI for Christians" book brand:
-   warm paper, near-black type, one red-pen accent.
-   Fonts: Archivo + Instrument Serif (SIL OFL 1.1, see /fonts/)
+   Matches the "AI for Christians" chainsaw cover (Dec 2026):
+   plain white, Nord slate type, Nord blue accent.
+   Font: Archivo only (SIL OFL 1.1, see /fonts/)
+
+   Contrast (WCAG 2.2 AA):
+   - --ink #2E3440 on white 12.5:1; --ink-dim #4C566A on white 7.4:1
+   - --accent #5E81AC on white 4.0:1: large text, rules, icons and
+     decoration only. Small blue text uses --accent-dark #547399 (4.9:1).
+   - --field #848FA2 on white 3.3:1 for form field borders.
    ============================================= */
 
-/* --- Fonts --- */
+/* --- Font --- */
 @font-face {
   font-family: "Archivo";
   src: url("/fonts/Archivo-Variable.woff2") format("woff2");
@@ -14,42 +20,26 @@
   font-style: normal;
   font-display: swap;
 }
-@font-face {
-  font-family: "Instrument Serif";
-  src: url("/fonts/InstrumentSerif-Regular.woff2") format("woff2");
-  font-weight: 400;
-  font-style: normal;
-  font-display: swap;
-}
-@font-face {
-  font-family: "Instrument Serif";
-  src: url("/fonts/InstrumentSerif-Italic.woff2") format("woff2");
-  font-weight: 400;
-  font-style: italic;
-  font-display: swap;
-}
 
 /* --- Reset & Base --- */
 *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
 
 :root {
-  --paper:        #F2EDE3;
-  --paper-deep:   #E9E2D4;
-  --paper-light:  #F8F5EE;
-  --ink:          #0E0E10;
-  --ink-dim:      #45423B;
-  --rule:         #C9C1B2;
-  --red:          #E8432F;
+  --bg:           #FFFFFF;
+  --bg-alt:       #F5F6F8;   /* very light neutral for tinted sections */
+  --ink:          #2E3440;   /* Nord dark slate: type */
+  --ink-dim:      #4C566A;   /* secondary text */
+  --rule:         #D8DEE9;   /* rules and decorative borders */
+  --field:        #848FA2;   /* form field borders (3:1 on white) */
+  --accent:       #5E81AC;   /* Nord blue: "AI", large text, decoration */
+  --accent-dark:  #547399;   /* blue for small text and hovers (4.5:1+) */
 
-  --font-sans:  "Archivo", system-ui, -apple-system, sans-serif;
-  --font-serif: "Instrument Serif", Georgia, "Times New Roman", serif;
+  --font-sans: "Archivo", system-ui, -apple-system, sans-serif;
 
   --max-width: 1100px;
   --narrow-width: 720px;
   --radius: 2px;
   --transition: 0.2s ease;
-
-  --underline: url("/images/brand/pen-mark.svg");
 }
 
 html { font-size: 17px; scroll-behavior: smooth; }
@@ -58,7 +48,7 @@ body {
   font-family: var(--font-sans);
   font-weight: 450;
   color: var(--ink-dim);
-  background: var(--paper);
+  background: var(--bg);
   line-height: 1.7;
   -webkit-font-smoothing: antialiased;
 }
@@ -73,17 +63,13 @@ h1, h2, h3, h4 {
 }
 
 a { color: var(--ink); text-decoration: none; transition: color var(--transition); }
-a:hover { color: var(--red); }
+a:hover { color: var(--accent-dark); }
 
 img { max-width: 100%; height: auto; display: block; }
 
-::selection { background: var(--red); color: var(--paper); }
+::selection { background: var(--accent); color: #FFFFFF; }
 
-/* The red-pen underline, reusable on any inline element */
-.pen {
-  background: var(--underline) no-repeat left bottom / 100% 0.35em;
-  padding-bottom: 0.18em;
-}
+:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
 
 /* --- Layout --- */
 .container {
@@ -115,23 +101,23 @@ img { max-width: 100%; height: auto; display: block; }
 }
 .btn-primary {
   background: var(--ink);
-  color: var(--paper);
+  color: #FFFFFF;
   border-color: var(--ink);
 }
-.btn-primary:hover { background: var(--red); border-color: var(--red); color: var(--paper); }
+.btn-primary:hover { background: var(--accent-dark); border-color: var(--accent-dark); color: #FFFFFF; }
 .btn-secondary {
   background: transparent;
   color: var(--ink);
   border-color: var(--ink);
 }
-.btn-secondary:hover { background: var(--ink); color: var(--paper); }
+.btn-secondary:hover { background: var(--ink); color: #FFFFFF; }
 
 /* --- Navigation --- */
 .site-header {
   position: sticky;
   top: 0;
   z-index: 100;
-  background: var(--paper);
+  background: var(--bg);
   border-bottom: 1px solid var(--rule);
 }
 .site-header .container {
@@ -148,8 +134,6 @@ img { max-width: 100%; height: auto; display: block; }
   font-stretch: 125%;
   letter-spacing: -0.035em;
   color: var(--ink);
-  background: var(--underline) no-repeat left bottom / 100% 0.4em;
-  padding-bottom: 0.2em;
 }
 .site-logo:hover { color: var(--ink); }
 
@@ -169,11 +153,12 @@ img { max-width: 100%; height: auto; display: block; }
   color: var(--ink-dim);
   padding: 0.4rem 0.6rem;
   display: inline-block;
+  border-bottom: 3px solid transparent;
 }
 .nav-links li a:hover { color: var(--ink); }
 .nav-links li a.active {
   color: var(--ink);
-  background: var(--underline) no-repeat center bottom / calc(100% - 1.2rem) 0.45em;
+  border-bottom-color: var(--accent);
 }
 
 /* Mobile nav */
@@ -195,18 +180,20 @@ img { max-width: 100%; height: auto; display: block; }
     position: absolute;
     right: 0;
     top: calc(100% + 1rem);
-    background: var(--paper-light);
+    background: var(--bg);
     border: 1px solid var(--rule);
+    box-shadow: 0 8px 24px rgba(46, 52, 64, 0.12);
     min-width: 220px;
     padding: 0.5rem;
   }
-  .nav-links li a { display: block; padding: 0.6rem 0.75rem; }
+  .nav-links li a { display: block; padding: 0.6rem 0.75rem; border-bottom: none; border-left: 3px solid transparent; }
+  .nav-links li a.active { border-left-color: var(--accent); }
   .nav-toggle:checked ~ .nav-links { display: flex; }
 }
 
 /* --- Hero --- */
 .hero {
-  background: var(--paper);
+  background: var(--bg);
   color: var(--ink);
   padding: 6rem 0 5rem;
   border-bottom: 1px solid var(--rule);
@@ -221,15 +208,14 @@ img { max-width: 100%; height: auto; display: block; }
   margin-bottom: 1rem;
 }
 .hero-tagline {
-  font-family: var(--font-serif);
-  font-style: italic;
+  font-family: var(--font-sans);
+  font-weight: 600;
   font-size: 2rem;
   line-height: 1.2;
+  letter-spacing: -0.01em;
   color: var(--ink);
   margin-bottom: 1.75rem;
   display: inline-block;
-  background: var(--underline) no-repeat left bottom / 100% 0.35em;
-  padding-bottom: 0.3em;
 }
 .hero-roles {
   display: flex;
@@ -248,7 +234,7 @@ img { max-width: 100%; height: auto; display: block; }
 .hero-roles span + span::before {
   content: "/";
   margin-right: 1.25rem;
-  color: var(--rule);
+  color: var(--accent);
 }
 .hero-intro {
   font-size: 1.1rem;
@@ -260,7 +246,7 @@ img { max-width: 100%; height: auto; display: block; }
 
 /* --- Sections --- */
 .section { padding: 4.5rem 0; }
-.section-alt { background: var(--paper-deep); }
+.section-alt { background: var(--bg-alt); border-top: 1px solid var(--rule); border-bottom: 1px solid var(--rule); }
 .section-title {
   font-size: 2.1rem;
   font-weight: 900;
@@ -289,9 +275,9 @@ img { max-width: 100%; height: auto; display: block; }
   gap: 1.5rem;
 }
 .card {
-  background: var(--paper-light);
+  background: var(--bg);
   border: 1px solid var(--rule);
-  border-top: 3px solid var(--ink);
+  border-top: 3px solid var(--accent);
   border-radius: var(--radius);
   padding: 1.75rem;
 }
@@ -301,12 +287,12 @@ img { max-width: 100%; height: auto; display: block; }
 }
 .card ul { padding-left: 1.1rem; }
 .card li { margin-bottom: 0.45rem; font-size: 0.95rem; }
-.card li::marker { color: var(--red); }
+.card li::marker { color: var(--accent); }
 
 /* CTA */
-.cta-section { background: var(--ink); color: var(--paper); }
+.cta-section { background: var(--ink); color: #FFFFFF; }
 .cta-section h2 {
-  color: var(--paper);
+  color: #FFFFFF;
   font-size: 2.1rem;
   font-weight: 900;
   font-stretch: 125%;
@@ -314,14 +300,13 @@ img { max-width: 100%; height: auto; display: block; }
   margin-bottom: 0.9rem;
 }
 .cta-section p {
-  font-family: var(--font-serif);
-  font-style: italic;
-  font-size: 1.35rem;
+  font-weight: 500;
+  font-size: 1.25rem;
   color: var(--rule);
   margin-bottom: 2rem;
 }
-.cta-section .btn-primary { background: var(--paper); color: var(--ink); border-color: var(--paper); }
-.cta-section .btn-primary:hover { background: var(--red); border-color: var(--red); color: var(--paper); }
+.cta-section .btn-primary { background: #FFFFFF; color: var(--ink); border-color: #FFFFFF; }
+.cta-section .btn-primary:hover { background: var(--rule); border-color: var(--rule); color: var(--ink); }
 
 /* --- Page headers (blog list, contact) --- */
 .page-header {
@@ -335,10 +320,17 @@ img { max-width: 100%; height: auto; display: block; }
   font-weight: 900;
   font-stretch: 125%;
   letter-spacing: -0.035em;
-  display: inline-block;
-  background: var(--underline) no-repeat left bottom / 100% 0.3em;
-  padding-bottom: 0.25em;
   margin-bottom: 0.75rem;
+}
+/* A short blue bar under page titles, like the cover's rule */
+.page-header h1::after,
+.page-header h2::after {
+  content: "";
+  display: block;
+  width: 3rem;
+  height: 4px;
+  margin-top: 0.6rem;
+  background: var(--accent);
 }
 .page-header p { font-size: 1.05rem; }
 
@@ -355,17 +347,16 @@ img { max-width: 100%; height: auto; display: block; }
   border: 1px solid var(--rule);
   border-radius: var(--radius);
   overflow: hidden;
-  background: var(--paper-light);
-  transition: border-color var(--transition), transform var(--transition);
+  background: var(--bg);
+  transition: border-color var(--transition), transform var(--transition), box-shadow var(--transition);
 }
-.post-card:hover { border-color: var(--ink); transform: translateY(-2px); }
+.post-card:hover { border-color: var(--accent); transform: translateY(-2px); box-shadow: 0 8px 20px rgba(46, 52, 64, 0.08); }
 .post-card-image-link { display: block; }
 .post-card-image {
   width: 100%;
   height: 200px;
   object-fit: cover;
   display: block;
-  filter: saturate(0.85);
 }
 .post-card-body {
   padding: 1.4rem;
@@ -382,7 +373,7 @@ img { max-width: 100%; height: auto; display: block; }
 .post-card-body h2 a,
 .post-card-body h3 a { color: var(--ink); }
 .post-card-body h2 a:hover,
-.post-card-body h3 a:hover { color: var(--red); }
+.post-card-body h3 a:hover { color: var(--accent-dark); }
 .post-card-body p {
   color: var(--ink-dim);
   font-size: 0.92rem;
@@ -398,7 +389,7 @@ img { max-width: 100%; height: auto; display: block; }
   color: var(--ink);
   margin-top: auto;
 }
-.read-more:hover { color: var(--red); }
+.read-more:hover { color: var(--accent-dark); }
 
 /* Single post hero image */
 .post-hero-image {
@@ -477,20 +468,19 @@ img { max-width: 100%; height: auto; display: block; }
 }
 .post-content em { font-style: italic; }
 .post-content blockquote {
-  border-left: 3px solid var(--ink);
+  border-left: 3px solid var(--accent);
   padding: 0.25rem 0 0.25rem 1.5rem;
   margin: 2rem 0;
-  font-family: var(--font-serif);
-  font-style: italic;
-  font-size: 1.35rem;
-  line-height: 1.45;
+  font-weight: 500;
+  font-size: 1.25rem;
+  line-height: 1.5;
   color: var(--ink);
 }
 .post-content blockquote p { margin-bottom: 0.75rem; }
 .post-content blockquote strong {
-  font-family: var(--font-sans);
-  font-style: normal;
   font-size: 0.8rem;
+  font-weight: 700;
+  font-stretch: 112%;
   letter-spacing: 0.04em;
 }
 .post-content ul, .post-content ol {
@@ -498,15 +488,15 @@ img { max-width: 100%; height: auto; display: block; }
   margin-bottom: 1.3rem;
 }
 .post-content li { margin-bottom: 0.45rem; }
-.post-content li::marker { color: var(--red); }
+.post-content li::marker { color: var(--accent); }
 .post-content a {
   color: var(--ink);
   text-decoration: underline;
-  text-decoration-color: var(--red);
+  text-decoration-color: var(--accent);
   text-decoration-thickness: 2px;
   text-underline-offset: 3px;
 }
-.post-content a:hover { color: var(--red); }
+.post-content a:hover { color: var(--accent-dark); }
 .post-content hr {
   border: none;
   border-top: 1px solid var(--rule);
@@ -542,20 +532,22 @@ img { max-width: 100%; height: auto; display: block; }
 .form-group textarea {
   width: 100%;
   padding: 0.7rem 0.9rem;
-  border: 1px solid var(--rule);
+  border: 1px solid var(--field);
   border-radius: var(--radius);
   font-family: var(--font-sans);
   font-size: 0.95rem;
   color: var(--ink);
-  background: var(--paper-light);
+  background: var(--bg);
   transition: border-color var(--transition), box-shadow var(--transition);
 }
+.form-group input::placeholder,
+.form-group textarea::placeholder { color: var(--ink-dim); opacity: 0.85; }
 .form-group input:focus,
 .form-group select:focus,
 .form-group textarea:focus {
   outline: none;
-  border-color: var(--ink);
-  box-shadow: 0 0 0 3px rgba(232, 67, 47, 0.18);
+  border-color: var(--accent-dark);
+  box-shadow: 0 0 0 3px rgba(94, 129, 172, 0.25);
 }
 .form-group textarea { resize: vertical; }
 .hidden { display: none; }
@@ -590,11 +582,11 @@ img { max-width: 100%; height: auto; display: block; }
   text-transform: uppercase;
   color: var(--rule);
 }
-.footer-nav a:hover { color: var(--paper); }
+.footer-nav a:hover { color: #FFFFFF; }
 
-/* A CTA right before the footer shouldn't leave a paper gap */
+/* A CTA right before the footer shouldn't leave a white gap */
 .cta-section + .site-footer,
-.site-main:has(> .cta-section:last-child) + .site-footer { margin-top: 0; border-top: 1px solid #2a2a2e; }
+.site-main:has(> .cta-section:last-child) + .site-footer { margin-top: 0; border-top: 1px solid #3B4252; }
 
 /* --- Responsive --- */
 @media (max-width: 768px) {
@@ -622,18 +614,21 @@ img { max-width: 100%; height: auto; display: block; }
 .book-list li { padding: 0.9rem 0; border-bottom: 1px solid var(--rule); }
 .book-list a {
   display: inline-block;
-  font-family: var(--font-serif);
-  font-size: 1.45rem;
+  font-size: 1.3rem;
+  font-weight: 800;
+  font-stretch: 112%;
+  letter-spacing: -0.01em;
   line-height: 1.2;
   color: var(--ink);
   margin-bottom: 0.2rem;
 }
-.book-list a:hover { color: var(--red); }
+.book-list a em { font-style: italic; }
+.book-list a:hover { color: var(--accent-dark); }
 .book-list span { display: block; font-size: 0.92rem; }
 
 /* --- Full-width page banner (front matter: wide_banner) --- */
 .wide-banner {
-  background: #F2EDE3;
+  background: var(--bg);
   border-bottom: 1px solid var(--rule);
 }
 .wide-banner img {
@@ -642,7 +637,7 @@ img { max-width: 100%; height: auto; display: block; }
   min-height: 220px;
   max-height: 460px;
   object-fit: cover;
-  object-position: center;
+  object-position: left center;
   margin: 0 auto;
 }
 .post-single-after-banner { padding-top: 2.5rem; }
@@ -694,33 +689,44 @@ img { max-width: 100%; height: auto; display: block; }
   gap: 4rem;
   align-items: center;
 }
+
+/* The cover's wordmark: a heavy wide blue "AI" over "for Christians"
+   in Archivo Medium, sized to span the same width as "AI". */
 .hero-book-title {
   font-family: var(--font-sans);
+  margin-bottom: 1.25rem;
+  line-height: 1;
+}
+.hero-book-title a {
+  display: inline-flex;
+  flex-direction: column;
+  align-items: stretch;
+  color: var(--ink);
+}
+.hero-book-title a:hover { color: var(--ink); }
+.wordmark-ai {
+  color: var(--accent);
   font-weight: 900;
   font-stretch: 125%;
-  letter-spacing: -0.04em;
-  font-size: 5.5rem;
-  line-height: 0.9;
-  margin-bottom: 1rem;
+  letter-spacing: -0.035em;
+  font-size: 7.5rem;
+  line-height: 0.82;
 }
-.hero-book-title a { color: var(--ink); }
-.hero-book-title em {
-  display: block;
-  font-family: var(--font-serif);
-  font-weight: 400;
+.wordmark-for {
+  color: var(--ink);
+  font-weight: 500;
   font-stretch: 100%;
-  letter-spacing: 0;
-  font-size: 0.62em;
+  font-style: normal;
+  letter-spacing: -0.01em;
+  font-size: 2.13rem;
   line-height: 1.15;
-  padding-bottom: 0.12em;
-  background: var(--underline) no-repeat left bottom / 75% 0.22em;
-  width: fit-content;
-  padding-right: 0.5em;
+  margin-top: 0.15em;
+  white-space: nowrap;
 }
 .hero-book-subtitle {
   font-size: 1.05rem;
   font-weight: 600;
-  color: var(--ink);
+  color: var(--ink-dim);
   max-width: 460px;
   margin-bottom: 1.25rem;
 }
@@ -728,7 +734,8 @@ img { max-width: 100%; height: auto; display: block; }
   width: 100%;
   max-width: 340px;
   margin-left: auto;
-  box-shadow: 0 18px 40px rgba(14, 14, 16, 0.18), 0 2px 6px rgba(14, 14, 16, 0.08);
+  border: 1px solid var(--rule);
+  box-shadow: 0 18px 40px rgba(46, 52, 64, 0.14), 0 2px 6px rgba(46, 52, 64, 0.06);
   transition: transform var(--transition);
 }
 .hero-book-cover:hover img { transform: translateY(-4px); }
@@ -742,10 +749,10 @@ img { max-width: 100%; height: auto; display: block; }
 .topic-list { list-style: none; columns: 2; column-gap: 3rem; margin-bottom: 3rem; }
 .topic-list li { break-inside: avoid; padding: 0.55rem 0; border-bottom: 1px solid var(--rule); display: flex; justify-content: space-between; gap: 1rem; }
 .topic-list a { color: var(--ink); font-weight: 600; }
-.topic-list a:hover { color: var(--red); }
+.topic-list a:hover { color: var(--accent-dark); }
 .topic-count { font-size: 0.8rem; color: var(--ink-dim); }
 a.category { color: var(--ink-dim); }
-a.category:hover { color: var(--ink); border-color: var(--ink); }
+a.category:hover { color: var(--ink); border-color: var(--accent); }
 .post-card-date {
   font-size: 0.7rem !important;
   font-weight: 700;
@@ -758,21 +765,25 @@ a.category:hover { color: var(--ink); border-color: var(--ink); }
 }
 
 /* --- 404 --- */
-.not-found-lead { font-family: var(--font-serif); font-style: italic; font-size: 1.4rem; color: var(--ink); }
+.not-found-lead { font-weight: 500; font-size: 1.3rem; color: var(--ink); }
 .not-found-links { margin-top: 1rem; }
 
 @media (max-width: 768px) {
   .hero-book-grid { grid-template-columns: 1fr; gap: 2.5rem; }
-  .hero-book-title { font-size: 3.6rem; }
+  .wordmark-ai { font-size: 5.5rem; }
+  .wordmark-for { font-size: 1.56rem; }
   .hero-book-cover img { max-width: 240px; margin: 0; }
   .topic-list { columns: 1; }
 }
 
-/* --- Book signup (shortcode: signup) --- */
+/* --- Book signup (shortcodes: signup, launch-team, buy) --- */
 .signup-box { margin: 1.5rem 0 0.5rem; }
-.signup-frame { width: 100%; height: 1100px; border: 1px solid var(--rule); background: #fff; border-radius: var(--radius); }
-.signup-soon { padding: 1rem 1.25rem; border-left: 3px solid var(--ink); background: var(--paper-light); }
+.signup-frame { width: 100%; border: 1px solid var(--rule); background: #FFFFFF; border-radius: var(--radius); }
+.signup-soon { padding: 1rem 1.25rem; border-left: 3px solid var(--accent); background: var(--bg-alt); }
 @media (max-width: 768px) { .hero-book-cover { display: none; } }
 /* Google Form embed: tall enough to show every question and the Submit button */
 .signup-frame { height: 1520px; }
 @media (max-width: 600px) { .signup-frame { height: 1820px; } }
+
+/* Small print under the book page's buy button (paperback facts, disclosures) */
+.book-facts { font-size: 0.92rem; color: var(--ink-dim); }
