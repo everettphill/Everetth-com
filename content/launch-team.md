@@ -2,7 +2,7 @@
 title: "Join the AI for Christians Launch Team"
 description: "Read AI for Christians before it comes out, and help two first-time authors launch it well."
 url: "/ai-for-christians/launch-team/"
-wide_banner: "/images/books/ai-for-christians-wide-banner.jpg"
+wide_banner: "/images/books/ai-for-christians-chainsaw-banner.jpg"
 # Not in the menu and not in search results: it's for people we invite by email.
 noindex: true
 sitemap:
