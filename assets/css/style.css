@@ -784,6 +784,3 @@ a.category:hover { color: var(--ink); border-color: var(--accent); }
 /* Google Form embed: tall enough to show every question and the Submit button */
 .signup-frame { height: 1520px; }
 @media (max-width: 600px) { .signup-frame { height: 1820px; } }
-
-/* Small print under the book page's buy button (paperback facts, disclosures) */
-.book-facts { font-size: 0.92rem; color: var(--ink-dim); }
