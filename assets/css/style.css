@@ -637,13 +637,13 @@ img { max-width: 100%; height: auto; display: block; }
   background: var(--bg);
   border-bottom: 1px solid var(--rule);
 }
+/* The banner art (2400 x 900) is centered on white, so it can grow or crop
+   its white sides at any width without losing the title stack. */
 .wide-banner img {
   width: 100%;
-  height: auto;
-  min-height: 220px;
-  max-height: 460px;
+  height: clamp(240px, 37.5vw, 480px);
   object-fit: cover;
-  object-position: left center;
+  object-position: center;
   margin: 0 auto;
 }
 .post-single-after-banner { padding-top: 2.5rem; }
