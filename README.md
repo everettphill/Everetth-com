@@ -69,7 +69,7 @@ The form at the bottom of the About page (`layouts/page/about.html`) uses [Netli
 
 ## Design
 
-The look matches the *AI for Christians* cover: warm paper (`#F2EDE3`), near-black ink, and one red-pen underline accent (`#E8432F`). Styles live in `assets/css/style.css`. Fonts are Archivo and Instrument Serif (SIL Open Font License, see `static/fonts/`), trimmed to WOFF2 files.
+The look matches the *AI for Christians* chainsaw cover: plain white, Nord slate type (`#2E3440`, secondary `#4C566A`), light rules (`#D8DEE9`), and a Nord blue accent (`#5E81AC`, for large text and decoration only; small blue text uses `#547399`). Styles live in `assets/css/style.css`, with the contrast notes at the top. The only font is Archivo (SIL Open Font License, see `static/fonts/`), trimmed to a WOFF2 file.
 
 ## Local preview (optional)
 

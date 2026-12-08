@@ -5,7 +5,7 @@ wide_banner: "/images/books/ai-for-christians-wide-banner.jpg"
 hide_title: true
 # Paste the Google Form embed link here (Send > <> > the src="…" value). Leave empty until the form is live.
 signup_form_url: "https://docs.google.com/forms/d/e/1FAIpQLSe-tKBnL8S-NEl1r0YhlCrTdBqLc4he1jylFHhr7SP6TSYLMQ/viewform?embedded=true"
-# Paste the Amazon Kindle pre-order link here once it's live.
+# Amazon Kindle link (pre-order until Jan 26, 2027). The buy button shows whenever this is set.
 amazon_url: "https://www.amazon.com/dp/B0HSSJ5VK8"
 ---
 
@@ -67,10 +67,12 @@ The book grew out of a class we taught together at Vox in January 2026.
 
 Out **January 26, 2027**. The Kindle edition is **$2.99** through Sunday, February 7, then $7.99. The paperback is $14.99.
 
-{{< buy label="Pre-order on Amazon" soon="The Kindle pre-order opens December 1." >}}
+{{< buy label="Pre-order the Kindle edition on Amazon" >}}
+
+**Paperback:** 186 pages, 5.5 x 8.5 in, ISBN 9798145645675. Out January 26, 2027, at $14.99. It will be on Amazon on release day.
 
 *Other books share this title. Look for both of our names.*
 
 ---
 
-*This page was written with the help of AI writing tools, then reviewed and edited by Everett Hill.*
+*This page was written with the help of AI writing tools, then reviewed and edited by Everett Hill. The chainsaw drawing on the cover was made with an AI image tool.*
