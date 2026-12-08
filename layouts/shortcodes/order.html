@@ -1,0 +1,26 @@
+{{- /* Order call to action: a short line plus Amazon buttons.
+       Links come from the page's front matter, so each page keeps them in one place:
+         order_links: [{label, url}, ...]   first is the main button, the rest are outlined
+       or, if order_links isn't set, amazon_url (label from the "label" param).
+       Usage: {{< order text="**Pre-order** for $2.99." >}}
+       Renders nothing when the page has no links. */ -}}
+{{- $links := slice -}}
+{{- with .Page.Params.order_links -}}
+  {{- $links = . -}}
+{{- else -}}
+  {{- with .Page.Params.amazon_url -}}
+    {{- $links = slice (dict "label" ($.Get "label" | default "Order on Amazon") "url" .) -}}
+  {{- end -}}
+{{- end -}}
+{{- if $links }}
+<aside class="order-cta" aria-label="Order the book">
+  {{- with .Get "text" }}
+  <p class="order-cta-text">{{ . | markdownify }}</p>
+  {{- end }}
+  <p class="order-cta-buttons">
+    {{- range $i, $l := $links }}
+    <a class="btn {{ if eq $i 0 }}btn-primary{{ else }}btn-secondary{{ end }}" href="{{ $l.url }}" rel="noopener">{{ $l.label }}</a>
+    {{- end }}
+  </p>
+</aside>
+{{- end }}

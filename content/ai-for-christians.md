@@ -19,6 +19,8 @@ In fourteen short chapters, we walk through what AI actually is, what it is alre
 
 **You do not need a better app. You need a better heart.**
 
+{{< order label="Pre-order the Kindle edition" text="**Pre-order the Kindle edition for $2.99.** It arrives on your device on January 26." >}}
+
 ---
 
 ### What's Inside
@@ -32,6 +34,8 @@ In fourteen short chapters, we walk through what AI actually is, what it is alre
 
 Every chapter ends with *Reflect, Pray, and Act* questions. The book also includes an **eight-session small group guide**, a **Discernment Toolbox** of scripture-anchored questions, and **A Creed for the Wise and Faithful Use of Artificial Intelligence** in versions for adults and for children.
 
+{{< order label="Pre-order on Amazon" text="**Ready to read it?** Reserve your copy now at the $2.99 launch price." >}}
+
 ---
 
 ### Written For
@@ -40,6 +44,8 @@ Every chapter ends with *Reflect, Pray, and Act* questions. The book also includ
 - **Parents** wondering what their kids are already doing with chatbots.
 - **Small group leaders** looking for eight weeks of honest conversation.
 - **Pastors and church staff** who need a steady, biblical word for their people.
+
+{{< order label="Pre-order on Amazon" text="**Reading with a group?** Each person can pre-order the Kindle edition for $2.99. The paperback is $14.99 on January 26." >}}
 
 ---
 
