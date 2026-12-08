@@ -497,6 +497,12 @@ img { max-width: 100%; height: auto; display: block; }
   text-underline-offset: 3px;
 }
 .post-content a:hover { color: var(--accent-dark); }
+/* Buttons inside page content keep their own colors (e.g. the buy button) */
+.post-content a.btn { text-decoration: none; }
+.post-content a.btn-primary,
+.post-content a.btn-primary:hover { color: #FFFFFF; }
+.post-content a.btn-secondary { color: var(--ink); }
+.post-content a.btn-secondary:hover { color: #FFFFFF; }
 .post-content hr {
   border: none;
   border-top: 1px solid var(--rule);
@@ -709,7 +715,7 @@ img { max-width: 100%; height: auto; display: block; }
   font-weight: 900;
   font-stretch: 125%;
   letter-spacing: -0.035em;
-  font-size: 7.5rem;
+  font-size: 9.75rem;   /* with .wordmark-for at 2.13rem, both span the same width */
   line-height: 0.82;
 }
 .wordmark-for {
@@ -770,7 +776,7 @@ a.category:hover { color: var(--ink); border-color: var(--accent); }
 
 @media (max-width: 768px) {
   .hero-book-grid { grid-template-columns: 1fr; gap: 2.5rem; }
-  .wordmark-ai { font-size: 5.5rem; }
+  .wordmark-ai { font-size: 7.15rem; }
   .wordmark-for { font-size: 1.56rem; }
   .hero-book-cover img { max-width: 240px; margin: 0; }
   .topic-list { columns: 1; }
